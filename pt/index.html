@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erik Labra · Estratégia de tecnologia para quem precisa colocá-la em prática</title>
+  <meta name="description" content="Opinião sobre infraestrutura de TI, nuvem, IA, redes, cibersegurança e Digital Workplace para líderes empresariais no México e na América Latina.">
+  <link rel="canonical" href="https://eriklabra.com/pt/">
+  <link rel="alternate" hreflang="en" href="https://eriklabra.com/">
+  <link rel="alternate" hreflang="es-MX" href="https://eriklabra.com/es/">
+  <link rel="alternate" hreflang="de" href="https://eriklabra.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://eriklabra.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://eriklabra.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://eriklabra.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="dateline">Cidade do México · Notas sobre tecnologia corporativa</span>
+        <nav class="lang-switch" aria-label="Idioma"><a href="/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es-MX" lang="es-MX">ES</a><a href="/de/" hreflang="de" lang="de">DE</a><a href="/fr/" hreflang="fr" lang="fr">FR</a><span>PT</span></nav>
+      </div>
+      <div class="nameplate">
+        <a href="/pt/">Erik Labra</a>
+        <p class="tagline">Estratégia de tecnologia para quem precisa colocá-la em prática.</p>
+      </div>
+      <nav class="topics" aria-label="Temas" id="topics"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="section-head">Mais recentes</p>
+
+    <div id="posts">
+      <article class="lead" data-tags="ai cloud cybersecurity">
+        <div>
+          <p class="kicker">IA · Nuvem · Cibersegurança</p>
+          <h2><a href="/pt/blog/agentes-ia-cracha-orcamento-regras/">Agentes de IA precisam de crachá, orçamento e regulamento</a></h2>
+          <p class="dek">O anúncio mais importante do re:Invent não foi um modelo. A governança de agentes virou infraestrutura de plataforma, e o difícil agora é o modelo operacional.</p>
+          <p class="meta"><b>9 de dezembro de 2026</b> · 3 min de leitura</p>
+        </div>
+        <aside class="lead-aside">
+          <blockquote>A tecnologia para operar agentes com segurança está chegando rápido. A maioria das organizações ainda não tem um organograma que os inclua.</blockquote>
+        </aside>
+      </article>
+      <ul class="story-list" id="more"></ul>
+      <p class="empty" id="empty" hidden>Ainda não há artigos sobre este tema.</p>
+    </div>
+
+    <section class="about">
+      <h2>Sobre</h2>
+      <p>Sou Erik Labra, executivo de tecnologia com foco em infraestrutura, Digital Workplace e IA no México e na América Latina. Aqui escrevo sobre infraestrutura de TI, nuvem, IA, redes, cibersegurança e Digital Workplace, e sobre o que realmente muda quando as empresas os adotam: o modelo operacional, os riscos e as decisões que cabem aos líderes. As opiniões são pessoais.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Erik Labra. As opiniões são pessoais e não representam meu empregador.</span>
+      <span><a href="https://www.linkedin.com/in/eriklabra">LinkedIn</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var LABELS = {"all": "Tudo", "infrastructure": "Infraestrutura de TI", "cloud": "Nuvem", "ai": "IA", "networks": "Redes", "cybersecurity": "Cibersegurança", "digital-workplace": "Digital Workplace"};
+      var items = Array.prototype.slice.call(document.querySelectorAll("#posts [data-tags]"));
+      var bar = document.getElementById("topics");
+      function apply(topic) {
+        var shown = 0;
+        items.forEach(function (el) {
+          var match = topic === "all" || el.dataset.tags.split(" ").indexOf(topic) > -1;
+          el.hidden = !match; if (match) shown++;
+        });
+        document.getElementById("empty").hidden = shown > 0;
+        Array.prototype.forEach.call(bar.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.topic === topic ? "true" : "false");
+        });
+        history.replaceState(null, "", topic === "all" ? location.pathname : location.pathname + "?topic=" + topic);
+      }
+      Object.keys(LABELS).forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.topic = t; b.textContent = LABELS[t];
+        b.addEventListener("click", function () { apply(t); });
+        bar.appendChild(b);
+      });
+      var start = new URLSearchParams(location.search).get("topic");
+      apply(start && LABELS[start] ? start : "all");
+    })();
+  </script>
+</body>
+</html>
