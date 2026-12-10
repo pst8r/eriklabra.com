@@ -21,7 +21,13 @@ A plain static site with no build step. Upload the folder as-is.
 Create a project, upload this folder as a direct upload (no framework), add `eriklabra.com` as a custom domain, and create the DNS records the dashboard shows you in GoDaddy. Delete `CNAME` if you use this option; it's only needed for GitHub Pages.
 
 ## Adding a post
-Copy `blog/agents-need-an-id-badge/` to a new slug folder, edit the text, and add an `<li>` at the top of the list in `index.html`.
+1. English: copy `blog/agents-need-an-id-badge/` to `blog/<new-slug>/` and edit the text.
+2. Spanish: copy `es/blog/agentes-gafete-presupuesto-reglas/` to `es/blog/<slug-en-espanol>/` and edit the text.
+3. Point each version's language switch and `hreflang` links at the other.
+4. On `index.html` and `es/index.html`, make the new post the `lead` article and move the previous one into `<ul id="more">` as an `<li class="story" data-tags="...">`.
+
+## Topics
+`data-tags` drives the topic filter. Use any of: `infrastructure`, `cloud`, `ai`, `networks`, `cybersecurity`, `digital-workplace`. Article tag links go to `/?topic=<tag>` (or `/es/?topic=<tag>`).
 
 ## Before going live
 - Replace the two `https://www.linkedin.com/` links with your profile URL.

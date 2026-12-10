@@ -3,44 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erik Labra</title>
-  <meta name="description" content="Notes on agentic AI, cloud, networks and the digital workplace for enterprise leaders in Mexico and LATAM.">
+  <title>Erik Labra · Technology strategy for the people who run it</title>
+  <meta name="description" content="Opinion on IT infrastructure, cloud, AI, networks, cybersecurity and the digital workplace for enterprise leaders in Mexico and Latin America.">
+  <link rel="alternate" hreflang="en" href="https://eriklabra.com/">
+  <link rel="alternate" hreflang="es" href="https://eriklabra.com/es/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="masthead">
     <div class="wrap">
-      <a class="brand" href="/">Erik Labra</a>
-      <nav class="site-nav">
-        <a href="/" aria-current="page">Writing</a>
-        <a href="https://www.linkedin.com/">LinkedIn</a>
-      </nav>
+      <div class="masthead-top">
+        <span class="dateline">Mexico City · Notes on enterprise technology</span>
+        <nav class="lang-switch" aria-label="Language"><span>EN</span><a href="/es/" hreflang="es" lang="es">ES</a></nav>
+      </div>
+      <div class="nameplate">
+        <a href="/">Erik Labra</a>
+        <p class="tagline">Technology strategy for the people who have to run it.</p>
+      </div>
+      <nav class="topics" aria-label="Topics" id="topics"></nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="intro">
-      <h1>Technology strategy for the people who have to run it.</h1>
-      <p>I write about agentic AI, cloud, networks and the digital workplace, with a focus on enterprises in Mexico and Latin America.</p>
-    </section>
+    <p class="section-head">Latest</p>
 
-    <p class="section-label">Latest</p>
-    <ul class="post-list">
-      <li>
-        <time datetime="2026-12-09">December 9, 2026</time>
-        <h2><a href="/blog/agents-need-an-id-badge/">AI agents need an ID badge, a budget and a rulebook</a></h2>
-        <p>The biggest re:Invent announcement wasn't a model. Agent governance has become platform infrastructure, and the operating model is now the hard part.</p>
-      </li>
-    </ul>
+    <div id="posts">
+      <article class="lead" data-tags="ai cloud cybersecurity">
+        <div>
+          <p class="kicker">AI · Cloud · Cybersecurity</p>
+          <h2><a href="/blog/agents-need-an-id-badge/">AI agents need an ID badge, a budget and a rulebook</a></h2>
+          <p class="dek">The biggest re:Invent announcement wasn't a model. Agent governance has become platform infrastructure, and the operating model is now the hard part.</p>
+          <p class="meta"><b>December 9, 2026</b> · 3 min read</p>
+        </div>
+        <aside class="lead-aside">
+          <blockquote>The technology to run agents safely is arriving quickly. Most organizations still lack an org chart that includes them.</blockquote>
+        </aside>
+      </article>
+      <ul class="story-list" id="more"></ul>
+      <p class="empty" id="empty" hidden>No articles on this topic yet.</p>
+    </div>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>I'm Erik Labra, a technology executive working on infrastructure, digital workplace and AI across Mexico and Latin America. I write here about IT infrastructure, cloud, AI, networks, cybersecurity and the digital workplace, and about what actually changes when enterprises adopt them: the operating model, the risks and the decisions leaders have to make. Views are my own.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© 2026 Erik Labra. Views are my own and do not represent my employer.</p>
+      <span>© 2026 Erik Labra. Views are my own and do not represent my employer.</span>
+      <span><a href="https://www.linkedin.com/">LinkedIn</a></span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var LABELS = {
+        "all": "All",
+        "infrastructure": "IT Infrastructure",
+        "cloud": "Cloud",
+        "ai": "AI",
+        "networks": "Networks",
+        "cybersecurity": "Cybersecurity",
+        "digital-workplace": "Digital Workplace"
+      };
+      var items = Array.prototype.slice.call(document.querySelectorAll("#posts [data-tags]"));
+      var used = {};
+      items.forEach(function (el) { el.dataset.tags.split(" ").forEach(function (t) { used[t] = true; }); });
+      var order = Object.keys(LABELS);
+      var bar = document.getElementById("topics");
+      function apply(topic) {
+        var shown = 0;
+        items.forEach(function (el) {
+          var match = topic === "all" || el.dataset.tags.split(" ").indexOf(topic) > -1;
+          el.hidden = !match; if (match) shown++;
+        });
+        document.getElementById("empty").hidden = shown > 0;
+        Array.prototype.forEach.call(bar.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.topic === topic ? "true" : "false");
+        });
+        var url = topic === "all" ? location.pathname : location.pathname + "?topic=" + topic;
+        history.replaceState(null, "", url);
+      }
+      order.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.topic = t; b.textContent = LABELS[t];
+        b.addEventListener("click", function () { apply(t); });
+        bar.appendChild(b);
+      });
+      var start = new URLSearchParams(location.search).get("topic");
+      apply(start && LABELS[start] ? start : "all");
+    })();
+  </script>
 </body>
 </html>
