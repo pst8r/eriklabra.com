@@ -1,86 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI agents need an ID badge, a budget and a rulebook · Erik Labra</title>
-<meta name="description" content="Agent governance has become platform infrastructure. Three moves for CIOs and CTOs in Mexico and LATAM, especially in financial services.">
-<meta property="og:type" content="article">
-<meta property="og:title" content="AI agents need an ID badge, a budget and a rulebook">
-<meta property="og:description" content="Agent governance has become platform infrastructure. The hard part in 2027 is the operating model around the agents.">
-<meta property="og:url" content="https://eriklabra.com/blog/agents-need-an-id-badge/">
-<meta property="article:published_time" content="2026-12-09">
-<link rel="canonical" href="https://eriklabra.com/blog/agents-need-an-id-badge/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI agents need an ID badge, a budget and a rulebook · Erik Labra</title>
+  <meta name="description" content="Agent governance has become platform infrastructure. Three moves for CIOs and CTOs in Mexico and LATAM.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI agents need an ID badge, a budget and a rulebook">
+  <meta property="og:description" content="Agent governance has become platform infrastructure. The hard part in 2027 is the operating model around the agents.">
+  <meta property="og:url" content="https://eriklabra.com/blog/agents-need-an-id-badge/">
+  <meta property="article:published_time" content="2026-12-09">
+  <link rel="canonical" href="https://eriklabra.com/blog/agents-need-an-id-badge/">
+  <link rel="alternate" hreflang="en" href="https://eriklabra.com/blog/agents-need-an-id-badge/">
+  <link rel="alternate" hreflang="es" href="https://eriklabra.com/es/blog/agentes-gafete-presupuesto-reglas/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="site-header">
-<div class="wrap">
-<a class="brand" href="/">Erik Labra</a>
-<nav class="site-nav">
-<a href="/">Writing</a>
-<a href="https://www.linkedin.com/">LinkedIn</a>
-</nav>
-</div>
-</header>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="dateline"><a href="/">← All writing</a></span>
+        <nav class="lang-switch" aria-label="Language"><span>EN</span><a href="/es/blog/agentes-gafete-presupuesto-reglas/" hreflang="es" lang="es">ES</a></nav>
+      </div>
+      <div class="nameplate"><a href="/">Erik Labra</a></div>
+    </div>
+  </header>
 
-<main class="wrap">
-<header class="post-head">
-<span class="kicker">Agentic AI · Financial services</span>
-<h1>AI agents need an ID badge, a budget and a rulebook</h1>
-<p class="byline">Erik Labra · <time datetime="2026-12-09">December 9, 2026</time> · 3 min read</p>
-</header>
+  <main class="wrap">
+    <header class="article-head">
+      <p class="kicker">AI · Cloud · Cybersecurity</p>
+      <h1>AI agents need an ID badge, a budget and a rulebook</h1>
+      <p class="dek">The biggest re:Invent announcement wasn't a model. Agent governance has become platform infrastructure, and the operating model is now the hard part.</p>
+      <p class="byline">By <b>Erik Labra</b> · <time datetime="2026-12-09">December 9, 2026</time> · 3 min read</p>
+      <div class="tags">
+        <a href="/?topic=ai">AI</a><a href="/?topic=cloud">Cloud</a><a href="/?topic=cybersecurity">Cybersecurity</a>
+      </div>
+    </header>
 
-<article>
-<p class="lede">The most important thing AWS announced last week wasn't a model. It was an ID badge, a spending limit and a rulebook for AI agents.</p>
+    <article class="body measure">
+      <p>The most important thing AWS announced last week wasn't a model. It was an ID badge, a spending limit and a rulebook for AI agents.</p>
 
-<p>At re:Invent, AWS CEO Matt Garman made a blunt point: if we can't trust agents to behave as expected, we'll only use them for small tasks. AWS backed that up with several launches:</p>
-<ul>
-<li><strong>IAM for Agents</strong>, which uses automated reasoning to support verifiable identities for agents and workloads.</li>
-<li><strong>Greenlight</strong>, in preview, which converts plain-language business rules into mathematically enforced guardrails that agents can neither see nor change.</li>
-<li><strong>Bedrock Gateway</strong>, in gated preview, which sets dollar limits per user, group or role.</li>
-</ul>
-<p>Two days later, Salesforce shipped its own agent identity and memory layer. Two different vendors reached the same conclusion in the same week.</p>
+      <p>At re:Invent, AWS CEO Matt Garman made a blunt point: if we can't trust agents to behave as expected, we'll only use them for small tasks. AWS backed that up with several launches:</p>
+      <ul>
+        <li><strong>IAM for Agents</strong>, which uses automated reasoning to support verifiable identities for agents and workloads.</li>
+        <li><strong>Greenlight</strong>, in preview, which converts plain-language business rules into mathematically enforced guardrails that agents can neither see nor change.</li>
+        <li><strong>Bedrock Gateway</strong>, in gated preview, which sets dollar limits per user, group or role.</li>
+      </ul>
+      <p>Two days later, Salesforce shipped its own agent identity and memory layer. Two different vendors reached the same conclusion in the same week.</p>
 
-<h2>Agents are a new kind of worker</h2>
-<p>My view: an agent is becoming a new kind of worker. It needs an identity, an owner, a budget and a clear job description. In 2027, the hard part won't be model capability. It will be the operating model around the agents.</p>
-<p>Attackers have already made that shift. AWS's honeypot network found that exploit attempts against known vulnerabilities in AI software rose from about 680,000 in Q1 to 6.2 million in Q3 of this year. On one decoy server, what appears to have been an autonomous agent carried out 94 actions in 12.7 minutes without a single syntax error.</p>
-<p>For banks and financial institutions in Mexico and LATAM, this is good news. Regulated industries have the most to gain from agents, and they also have the most governance experience. That advantage only counts if agents are treated as identities, not as features.</p>
+      <h2>Agents are a new kind of worker</h2>
+      <p>My view: an agent is becoming a new kind of worker. It needs an identity, an owner, a budget and a clear job description. In 2027, the hard part won't be model capability. It will be the operating model around the agents.</p>
+      <p>Attackers have already made that shift. AWS's honeypot network found that exploit attempts against known vulnerabilities in AI software rose from about 680,000 in Q1 to 6.2 million in Q3 of this year. On one decoy server, what appears to have been an autonomous agent carried out 94 actions in 12.7 minutes without a single syntax error.</p>
 
-<h2>Three moves I'd make now</h2>
-<ol>
-<li><strong>Put every agent under identity governance.</strong> Each agent gets a named owner, scoped permissions and a kill switch. As one AWS Identity leader put it, an agent should pick its plan, but definitely not its permissions.</li>
-<li><strong>Set budgets before you scale.</strong> Spending limits per agent and per team belong in your FinOps practice from day one, not after the first surprise invoice.</li>
-<li><strong>Treat agent tooling as production infrastructure.</strong> MCP servers and model endpoints belong in your asset inventory. They should sit behind authentication and off the public internet.</li>
-</ol>
+      <p class="pullquote">In 2027, the hard part won't be model capability. It will be the operating model around the agents.</p>
 
-<p>The technology to run agents safely is arriving quickly. Most organizations still lack an org chart that includes them.</p>
+      <p>For banks and financial institutions in Mexico and LATAM, this is good news. Regulated industries have the most to gain from agents, and they also have the most governance experience. That advantage only counts if agents are treated as identities, not as features.</p>
 
-<div class="callout">
-<p class="question">Who in your organization owns an agent's mistakes: IT, risk, or the business line that deployed it?</p>
-<p>Tell me on <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
-</div>
+      <h2>Three moves I'd make now</h2>
+      <ol>
+        <li><strong>Put every agent under identity governance.</strong> Each agent gets a named owner, scoped permissions and a kill switch. As one AWS Identity leader put it, an agent should pick its plan, but definitely not its permissions.</li>
+        <li><strong>Set budgets before you scale.</strong> Spending limits per agent and per team belong in your FinOps practice from day one, not after the first surprise invoice.</li>
+        <li><strong>Treat agent tooling as production infrastructure.</strong> MCP servers and model endpoints belong in your asset inventory. They should sit behind authentication and off the public internet.</li>
+      </ol>
 
-<section class="sources">
-<h2>Sources</h2>
-<ol>
-<li><a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/">SiliconANGLE: Agents at the center, AWS re:Invent keynote (Dec 1, 2026)</a></li>
-<li><a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard">iTWire: AWS re:Invent 2026 wrap (Dec 4, 2026)</a></li>
-<li><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">About Amazon: AWS MadPot AI threat findings (Dec 3, 2026)</a></li>
-<li><a href="https://salesforce.com/news/stories/agent-identity-business-context">Salesforce: Agent Identity and Agent Memory (Dec 3, 2026)</a></li>
-</ol>
-</section>
-</article>
-</main>
+      <p>The technology to run agents safely is arriving quickly. Most organizations still lack an org chart that includes them.</p>
 
-<footer class="site-footer">
-<div class="wrap">
-<p><a href="/">← All writing</a></p>
-<p>© 2026 Erik Labra. Views are my own and do not represent my employer.</p>
-</div>
-</footer>
+      <div class="question">
+        <p class="q">Who in your organization owns an agent's mistakes: IT, risk, or the business line that deployed it?</p>
+        <p class="cta">Join the conversation on <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+      </div>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li><a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/">SiliconANGLE: Agents at the center, AWS re:Invent keynote (Dec 1, 2026)</a></li>
+          <li><a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard">iTWire: AWS re:Invent 2026 wrap (Dec 4, 2026)</a></li>
+          <li><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">About Amazon: AWS MadPot AI threat findings (Dec 3, 2026)</a></li>
+          <li><a href="https://salesforce.com/news/stories/agent-identity-business-context">Salesforce: Agent Identity and Agent Memory (Dec 3, 2026)</a></li>
+        </ol>
+      </section>
+
+      <p class="back"><a href="/">← All writing</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Erik Labra. Views are my own and do not represent my employer.</span>
+      <span><a href="https://www.linkedin.com/">LinkedIn</a></span>
+    </div>
+  </footer>
 </body>
 </html>
