@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erik Labra · Technologiestrategie für alle, die sie umsetzen müssen</title>
+  <meta name="description" content="Meinungsbeiträge zu IT-Infrastruktur, Cloud, KI, Netzwerken, Cybersicherheit und Digital Workplace für Führungskräfte in Mexiko und Lateinamerika.">
+  <link rel="canonical" href="https://eriklabra.com/de/">
+  <link rel="alternate" hreflang="en" href="https://eriklabra.com/">
+  <link rel="alternate" hreflang="es-MX" href="https://eriklabra.com/es/">
+  <link rel="alternate" hreflang="de" href="https://eriklabra.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://eriklabra.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://eriklabra.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://eriklabra.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="dateline">Mexiko-Stadt · Notizen zur Unternehmens-IT</span>
+        <nav class="lang-switch" aria-label="Sprache"><a href="/" hreflang="en" lang="en">EN</a><a href="/es/" hreflang="es-MX" lang="es-MX">ES</a><span>DE</span><a href="/fr/" hreflang="fr" lang="fr">FR</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">PT</a></nav>
+      </div>
+      <div class="nameplate">
+        <a href="/de/">Erik Labra</a>
+        <p class="tagline">Technologiestrategie für alle, die sie umsetzen müssen.</p>
+      </div>
+      <nav class="topics" aria-label="Themen" id="topics"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="section-head">Neueste Beiträge</p>
+
+    <div id="posts">
+      <article class="lead" data-tags="ai cloud cybersecurity">
+        <div>
+          <p class="kicker">KI · Cloud · Cybersicherheit</p>
+          <h2><a href="/de/blog/ki-agenten-ausweis-budget-regelwerk/">KI-Agenten brauchen einen Dienstausweis, ein Budget und ein Regelwerk</a></h2>
+          <p class="dek">Die wichtigste Ankündigung der re:Invent war kein Modell. Die Governance von Agenten ist zur Plattforminfrastruktur geworden – die eigentliche Herausforderung ist jetzt das Betriebsmodell.</p>
+          <p class="meta"><b>9. Dezember 2026</b> · 3 Min. Lesezeit</p>
+        </div>
+        <aside class="lead-aside">
+          <blockquote>Die Technologie, um Agenten sicher zu betreiben, kommt schnell. Den meisten Organisationen fehlt aber noch ein Organigramm, in dem Agenten vorkommen.</blockquote>
+        </aside>
+      </article>
+      <ul class="story-list" id="more"></ul>
+      <p class="empty" id="empty" hidden>Zu diesem Thema gibt es noch keine Artikel.</p>
+    </div>
+
+    <section class="about">
+      <h2>Über mich</h2>
+      <p>Ich bin Erik Labra, Technologie-Führungskraft mit Schwerpunkt auf Infrastruktur, Digital Workplace und KI in Mexiko und Lateinamerika. Hier schreibe ich über IT-Infrastruktur, Cloud, KI, Netzwerke, Cybersicherheit und den Digital Workplace – und darüber, was sich tatsächlich ändert, wenn Unternehmen diese Technologien einführen: das Betriebsmodell, die Risiken und die Entscheidungen, die Führungskräfte treffen müssen. Die hier geäußerten Ansichten sind meine eigenen.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Erik Labra. Die Ansichten sind meine eigenen und spiegeln nicht die meines Arbeitgebers wider.</span>
+      <span><a href="https://www.linkedin.com/in/eriklabra">LinkedIn</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var LABELS = {"all": "Alle", "infrastructure": "IT-Infrastruktur", "cloud": "Cloud", "ai": "KI", "networks": "Netzwerke", "cybersecurity": "Cybersicherheit", "digital-workplace": "Digital Workplace"};
+      var items = Array.prototype.slice.call(document.querySelectorAll("#posts [data-tags]"));
+      var bar = document.getElementById("topics");
+      function apply(topic) {
+        var shown = 0;
+        items.forEach(function (el) {
+          var match = topic === "all" || el.dataset.tags.split(" ").indexOf(topic) > -1;
+          el.hidden = !match; if (match) shown++;
+        });
+        document.getElementById("empty").hidden = shown > 0;
+        Array.prototype.forEach.call(bar.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.topic === topic ? "true" : "false");
+        });
+        history.replaceState(null, "", topic === "all" ? location.pathname : location.pathname + "?topic=" + topic);
+      }
+      Object.keys(LABELS).forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.topic = t; b.textContent = LABELS[t];
+        b.addEventListener("click", function () { apply(t); });
+        bar.appendChild(b);
+      });
+      var start = new URLSearchParams(location.search).get("topic");
+      apply(start && LABELS[start] ? start : "all");
+    })();
+  </script>
+</body>
+</html>
