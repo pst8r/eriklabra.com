@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erik Labra · Estrategia tecnológica para quien tiene que operarla</title>
+  <meta name="description" content="Opinión sobre infraestructura de TI, nube, IA, redes, ciberseguridad y Digital Workplace para líderes empresariales en México y Latinoamérica.">
+  <link rel="alternate" hreflang="en" href="https://eriklabra.com/">
+  <link rel="alternate" hreflang="es" href="https://eriklabra.com/es/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="dateline">Ciudad de México · Notas sobre tecnología empresarial</span>
+        <nav class="lang-switch" aria-label="Idioma"><a href="/" hreflang="en" lang="en">EN</a><span>ES</span></nav>
+      </div>
+      <div class="nameplate">
+        <a href="/es/">Erik Labra</a>
+        <p class="tagline">Estrategia tecnológica para quien tiene que operarla.</p>
+      </div>
+      <nav class="topics" aria-label="Temas" id="topics"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="section-head">Lo más reciente</p>
+
+    <div id="posts">
+      <article class="lead" data-tags="ai cloud cybersecurity">
+        <div>
+          <p class="kicker">IA · Nube · Ciberseguridad</p>
+          <h2><a href="/es/blog/agentes-gafete-presupuesto-reglas/">Los agentes de IA necesitan gafete, presupuesto y reglamento</a></h2>
+          <p class="dek">El anuncio más importante de re:Invent no fue un modelo. El gobierno de los agentes ya es infraestructura de plataforma, y lo difícil ahora es el modelo operativo.</p>
+          <p class="meta"><b>9 de diciembre de 2026</b> · 3 min de lectura</p>
+        </div>
+        <aside class="lead-aside">
+          <blockquote>La tecnología para operar agentes con seguridad llega rápido. A la mayoría de las organizaciones aún les falta un organigrama que los incluya.</blockquote>
+        </aside>
+      </article>
+      <ul class="story-list" id="more"></ul>
+      <p class="empty" id="empty" hidden>Todavía no hay artículos sobre este tema.</p>
+    </div>
+
+    <section class="about">
+      <h2>Acerca de</h2>
+      <p>Soy Erik Labra, ejecutivo de tecnología enfocado en infraestructura, Digital Workplace e IA en México y Latinoamérica. Aquí escribo sobre infraestructura de TI, nube, IA, redes, ciberseguridad y Digital Workplace, y sobre lo que realmente cambia cuando las empresas los adoptan: el modelo operativo, los riesgos y las decisiones que les tocan a sus líderes. Las opiniones son personales.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Erik Labra. Las opiniones son personales y no representan a mi empleador.</span>
+      <span><a href="https://www.linkedin.com/">LinkedIn</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var LABELS = {
+        "all": "Todo",
+        "infrastructure": "Infraestructura de TI",
+        "cloud": "Nube",
+        "ai": "IA",
+        "networks": "Redes",
+        "cybersecurity": "Ciberseguridad",
+        "digital-workplace": "Digital Workplace"
+      };
+      var items = Array.prototype.slice.call(document.querySelectorAll("#posts [data-tags]"));
+      var used = {};
+      items.forEach(function (el) { el.dataset.tags.split(" ").forEach(function (t) { used[t] = true; }); });
+      var order = Object.keys(LABELS);
+      var bar = document.getElementById("topics");
+      function apply(topic) {
+        var shown = 0;
+        items.forEach(function (el) {
+          var match = topic === "all" || el.dataset.tags.split(" ").indexOf(topic) > -1;
+          el.hidden = !match; if (match) shown++;
+        });
+        document.getElementById("empty").hidden = shown > 0;
+        Array.prototype.forEach.call(bar.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.topic === topic ? "true" : "false");
+        });
+        var url = topic === "all" ? location.pathname : location.pathname + "?topic=" + topic;
+        history.replaceState(null, "", url);
+      }
+      order.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.dataset.topic = t; b.textContent = LABELS[t];
+        b.addEventListener("click", function () { apply(t); });
+        bar.appendChild(b);
+      });
+      var start = new URLSearchParams(location.search).get("topic");
+      apply(start && LABELS[start] ? start : "all");
+    })();
+  </script>
+</body>
+</html>
