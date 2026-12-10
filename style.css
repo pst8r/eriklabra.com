@@ -71,9 +71,9 @@ a:hover { color: var(--accent); }
 
 /* Topic bar */
 .topics {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
   padding: 12px 0; border-bottom: 1px solid var(--rule);
-  font-family: var(--sans); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase;
+  font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase;
 }
 .topics button {
   background: none; border: 0; padding: 4px 0; cursor: pointer;
