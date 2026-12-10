@@ -29,4 +29,4 @@ The site is in English (root), Spanish (`/es/`), German (`/de/`), French (`/fr/`
 3. On each language's home page, make the new post the `lead` article and move the previous one into `<ul id="more">` as an `<li class="story" data-tags="...">`.
 
 ## Topics
-`data-tags` drives the topic filter. Use any of: `infrastructure`, `cloud`, `ai`, `networks`, `cybersecurity`, `digital-workplace`. Article tag links go to `/?topic=<tag>` (or `/es/?topic=<tag>`).
+`data-tags` drives the topic filter. Use any of: `infrastructure`, `cloud`, `ai`, `networks`, `cybersecurity`, `digital-workplace`, `cto-agenda`. Article tag links go to `/?topic=<tag>` (or `/es/?topic=<tag>`).
